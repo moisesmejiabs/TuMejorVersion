@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold"><span data-en="Courses" data-es="Cursos"></span></h1>
+<ul class="list">
+  {% for c in courses %}
+    <li class="list-item">
+      <a href="/courses/{{c.id}}"><b>{{c.name}}</b></a>
+      <div class="muted">{{ c.about[:160] }}{% if c.about|length>160 %}...{% endif %}</div>
+    </li>
+  {% else %}
+    <li class="list-item"><b>No courses yet.</b></li>
+  {% endfor %}
+</ul>
+{% if current_user.is_authenticated and current_user.role == "admin" %}
+  <a class="btn" href="/courses/delete">Delete courses</a>
+{% endif %}
+
+{% endblock %}

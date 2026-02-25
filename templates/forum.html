@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold"><span data-en="Forums" data-es="Foros"></span></h1>
+<ul class="list">
+  {% for d in donations %}
+    <li class="list-item">
+      <div><b>{{ money(d.amount_cents, d.currency) }}</b> — {{ d.created_at.strftime('%Y-%m-%d') }}</div>
+      {% set rc = receipts_map.get(d.id) %}
+      {% if rc %}
+        <a class="btn" href="/receipts/{{rc.receipt_number}}.pdf">PDF {{ rc.receipt_number }}</a>
+      {% endif %}
+    </li>
+  {% else %}
+    <li>No receipts yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

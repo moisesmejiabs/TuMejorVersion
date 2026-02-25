@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold">New thread</h1>
+<form method="post" action="/forum/create" class="form">
+  <label>Title <input name="title" required></label>
+  <label>Body <textarea name="body" rows="8" required></textarea></label>
+  <button class="btn" type="submit">Post</button>
+</form>
+{% endblock %}

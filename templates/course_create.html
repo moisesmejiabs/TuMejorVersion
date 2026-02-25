@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="nav-gold"><span data-en="Create Course" data-es="Crear Curso"></span></h1>
+
+<form method="post" action="/courses/create" class="form">
+
+  <label>Course Name
+    <input name="name" value="{{ course.name }}" required>
+  </label>
+
+  <label>Date & Time
+    <input type="datetime-local" name="date"
+           value="{{ course.date.strftime('%Y-%m-%dT%H:%M') }}" required>
+  </label>
+
+  <label>Presenter
+    <input name="presenter" value="{{ course.presenter }}" required>
+  </label>
+
+  <label>Location
+    <input name="location" value="{{ course.location }}" required>
+  </label>
+
+  <label>Capacity (0 = unlimited)
+    <input type="number" name="capacity" min="0" value="{{ course.capacity }}">
+  </label>
+
+  <label>About
+    <textarea name="about" rows="6" required>{{ course.about }}</textarea>
+  </label>
+
+  <label>Requirements (optional)
+    <textarea name="requirements" rows="4">{{ course.requirements }}</textarea>
+  </label>
+
+  <button class="btn" type="submit">Publish Course</button>
+</form>
+
+{% endblock %}

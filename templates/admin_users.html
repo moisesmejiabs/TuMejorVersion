@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-card community-card">
+  <h1 class="nav-gold" data-en="Admin - Users" data-es="Admin - Usuarios"></h1>
+
+  <div style="margin-bottom: 12px;">
+    <a class="btn" href="/admin/images">
+      <span data-en="Manage Images" data-es="Administrar imágenes"></span>
+    </a>
+  </div>
+
+  <table class="table">
+    <tr>
+      <th>ID</th><th>Email</th><th>Role</th><th>Actions</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.role }}</td>
+      <td style="display:flex; gap:10px; flex-wrap:wrap;">
+        <form method="post" action="/admin/users/{{u.id}}/reset-password">
+          <button class="btn" type="submit">
+            <span data-en="Reset Password" data-es="Restablecer contraseña"></span>
+          </button>
+        </form>
+
+        <form method="post" action="/admin/users/{{u.id}}/delete"
+              onsubmit="return confirm('Delete this user?');">
+          <button class="btn" type="submit">
+            <span data-en="Delete" data-es="Eliminar"></span>
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <p style="margin-top:12px; color: rgba(255,255,255,0.9);">
+    <span data-en="Note: Reset Password will generate a temporary password and show it in a flash message."
+          data-es="Nota: Restablecer contraseña generará una contraseña temporal y la mostrará en un mensaje."></span>
+  </p>
+</div>
+{% endblock %}

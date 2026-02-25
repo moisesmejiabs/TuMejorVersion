@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Nonprofit Site" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+
+  <!-- Social share previews -->
+  <meta property="og:title" content="{{ title or 'Nonprofit Site' }}">
+  <meta property="og:description" content="Courses, donations, community.">
+
+  <!-- 🌐 Language toggle logic (same pattern as your MoeStyle page) -->
+  <script>
+    function setLanguage(lang) {
+      localStorage.setItem('lang', lang);
+      updateLanguage();
+    }
+
+    function updateLanguage() {
+      const lang = localStorage.getItem('lang') || 'en';
+      document.documentElement.setAttribute('lang', lang);
+
+      document.querySelectorAll('[data-en], [data-es]').forEach(el => {
+        const v = el.getAttribute('data-' + lang);
+        if (v !== null) el.textContent = v;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', updateLanguage);
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand" style="text-align: center;">
+
+      <img src="{{ url_for('static', filename='TuMejorVersionBird.png') }}"
+         alt="Logo"
+         class="brand-img flipped">
+      
+      <h1 class="nav-gold"
+            data-en="Tu Mejor Version"
+            data-es="Tu Mejor Versión">
+      </h1> 
+      <img src="{{ url_for('static', filename='TuMejorVersionBird.png') }}"
+         alt="Logo"
+         class="brand-img right"> 
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <!-- 🌐 Language toggle buttons -->
+      <span class="lang-toggle">
+        <button type="button" class="lang-btn" onclick="setLanguage('en')">🇺🇸 EN</button>
+        <span class="lang-sep">|</span>
+        <button type="button" class="lang-btn" onclick="setLanguage('es')">🇲🇽 ES</button>
+      </span>
+    </div>
+    <div>
+      <nav class="main-nav">       
+        <a href="/" class="nav-btn">
+          <span 
+            data-en="Home" 
+            data-es="Inicio"></span>
+        </a>      
+        <a href="/courses" class="nav-btn">
+          <span 
+            data-en="Courses" 
+            data-es="Cursos"></span>
+        </a>
+        <a href="/events" class="nav-btn">
+          <span 
+            data-en="Events" 
+            data-es="Eventos"></span>
+        </a>
+
+
+        <a href="/donate" class="nav-btn">
+          <span
+                data-en="Donate"
+                data-es="Donar"></span>
+        </a>
+
+        <a href="/media" class="nav-btn">
+          <span
+                data-en="Media"
+                data-es="Medios"></span>
+        </a>
+
+        <a href="/forum" class="nav-btn">
+          <span
+                data-en="Forum"
+                data-es="Foro"></span>
+        </a>   
+        <a href="/about" class="nav-btn">
+          <span
+                data-en="About Us"
+                data-es="Sobre Nosotros"></span>
+        </a>      
+      
+    
+      {% if current_user.is_authenticated %}
+        <a href="/receipts" class="nav-btn"><span data-en="My Receipts" data-es="Mis Recibos"></span></a>
+        {% if current_user.role == "admin" %}
+          <a href="/admin/accounting" class="nav-btn"><span data-en="Accounting" data-es="Contabilidad"></span></a>
+          <a href="/admin/users" class="nav-btn"><span data-en="Admin" data-es="Admin"></span></a>
+        {% else %}
+          <a href="/account/password" class="nav-btn"><span data-en="Admin" data-es="Admin"></span></a>
+        {% endif %}
+        <a href="/logout" class="nav-btn"><span data-en="Logout" data-es="Salir"></span></a>
+        
+      {% else %}
+        <a href="/login" class="nav-btn"><span data-en="Login" data-es="Iniciar sesión"></span></a>
+        <a href="/register" class="nav-btn"><span data-en="Register" data-es="Registrarse"></span></a>
+        
+      {% endif %}
+
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for cat,msg in messages %}
+            <!-- Note: flash messages are server strings, not translated unless you change how you flash() them -->
+            <div class="flash {{cat}}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+        © {{ current_year }} 
+    <span data-en="Your Best Version. All rights reserved."
+          data-es="Tu Mejor Versión. Todos los derechos reservados.">
+    </span>
+  </footer>
+</body>
+</html>

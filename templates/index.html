@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block content %}
+<script>
+
+
+/* prepares the image slider */
+document.addEventListener("DOMContentLoaded", function () {
+  const slides = document.querySelector(".slides");
+  const images = document.querySelectorAll(".slides img");
+  const prev = document.querySelector(".prev");
+  const next = document.querySelector(".next");
+
+  let index = 0;
+  const total = images.length;
+
+  console.log("Slider initialized");
+  console.log("Total images:", total);
+
+  console.log("slides element:", slides);
+  console.log("number of images:", images.length);
+
+  images.forEach((img, i) => {
+    console.log("----");
+    console.log("Index:", i);
+    console.log("src:", img.src);
+    console.log("complete:", img.complete);
+    console.log("naturalWidth:", img.naturalWidth);
+    console.log("naturalHeight:", img.naturalHeight);
+  });
+
+  function updateSlider() {
+    console.log("Updating slider. Current index:", index);
+    slides.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  next.addEventListener("click", function () {
+    console.log("NEXT clicked. Current index before:", index);
+
+    if (index < total - 1) {
+      index++;
+      console.log("Index incremented to:", index);
+      updateSlider();
+    } else {
+      console.log("Already at last slide.");
+    }
+  });
+
+  prev.addEventListener("click", function () {
+    console.log("PREV clicked. Current index before:", index);
+
+    if (index > 0) {
+      index--;
+      console.log("Index decremented to:", index);
+      updateSlider();
+    } else {
+      console.log("Already at first slide.");
+    }
+  });
+});  
+
+</script>
+ 
+<h1 class="nav-gold"><span data-en="Welcome" data-es="Bienvenido"></span></h1>
+
+<div class="grid">
+  <div class="image-slider">
+    <div class="slides">
+      <img src="{{ url_for('static', filename='images/IMG-20260114-WA0011.jpg') }}" alt="Slide 1">
+      <img src="{{ url_for('static', filename='images/IMG-20260114-WA0012.jpg') }}" alt="Slide 2">
+      <img src="{{ url_for('static', filename='images/IMG-20260114-WA0014.jpg') }}" alt="Slide 3">
+      <img src="{{ url_for('static', filename='images/IMG-20260114-WA0015.jpg') }}" alt="Slide 4">
+      <img src="{{ url_for('static', filename='images/IMG-20260115-WA0015.jpg') }}" alt="Slide 5">
+      <img src="{{ url_for('static', filename='images/IMG-20260115-WA0041.jpg') }}" alt="Slide 6">
+      <img src="{{ url_for('static', filename='images/IMG-20260116-WA0011.jpg') }}" alt="Slide 7">
+      <img src="{{ url_for('static', filename='images/IMG-20260122-WA0009.jpg') }}" alt="Slide 8">
+      <img src="{{ url_for('static', filename='images/IMG-20260122-WA0010.jpg') }}" alt="Slide 9">
+      <img src="{{ url_for('static', filename='images/IMG-20260122-WA0017.jpg') }}" alt="Slide 10">
+      <img src="{{ url_for('static', filename='images/IMG-20260122-WA0029.jpg') }}" alt="Slide 11">
+    </div>
+
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <section class="section-card  mission-card">
+      <!-- ✅ Overlay shown only when index == 1 -->
+    <div class="slider-overlay" data-show-on-index="1">
+      <div class="overlay-card">
+        <h2 
+            data-en='Mission of "Your Best Version"'
+            data-es='Misión de "Tu Mejor Versión"'></h2>
+
+        <p data-en="To empower women who have experienced mistreatment and abuse that have left them vulnerable, guiding them toward emotional healing and spiritual strengthening. Our mission is to offer the means to cultivate self-esteem and overcome depression, providing a faith-based support system so that each woman can discover and embrace her best self, becoming the linchpin of her family and positively impacting her community."
+          data-es="Empoderar a las mujeres que han experimentado maltrato y abuso que las han dejado vulnerables, guiándolas hacia la sanación emocional y el fortalecimiento espiritual. Nuestra misión es ofrecer los medios para cultivar la autoestima y superar la depresión, brindando un sistema de apoyo basado en la fe para que cada mujer pueda descubrir y abrazar su mejor versión, convirtiéndose en el pilar de su familia e impactando positivamente a su comunidad."></p>
+
+        <h2 
+            data-en='Vision of "Your Best Version"'
+            data-es='Visión de "Tu Mejor Versión"'></h2>
+
+        <p data-en='We envision "Your Best Version" as a shining beacon of hope and renewal. We imagine a safe space where every woman, regardless of her past, finds the spiritual strength to heal and thrive. We aspire to build a strong community, imbued with faith and spirituality, that inspires these women to transcend their scars, leading them to live full and empowered lives so they can take charge of their own destiny.'
+          data-es='Visualizamos "Tu Mejor Versión" como un faro brillante de esperanza y renovación. Imaginamos un espacio seguro donde cada mujer, sin importar su pasado, encuentre la fortaleza espiritual para sanar y prosperar. Aspiramos a construir una comunidad fuerte, impregnada de fe y espiritualidad, que inspire a estas mujeres a trascender sus heridas, llevándolas a vivir vidas plenas y empoderadas para que puedan tomar el control de su propio destino.'></p>
+      </div>
+    </div>
+  </section>
+  <section class="section-card  events-card">
+    <h2><span data-en="Events" data-es="Eventos"></span></h2>
+  <ul class="event-list">
+    {% for c in events %}
+      <li class="event-item">
+        <a href="/events/{{ c.id }}">
+          <strong>{{ c.name }}</strong>
+        </a>
+        <div class="event-meta">
+          <span><b>Date:</b> {{ c.date.strftime('%B %d, %Y %I:%M %p') }}</span><br>
+          <span><b>Presenter:</b> {{ c.presenter }}</span>
+        </div>
+      </li>
+    {% else %}
+      <li>No courses yet.</li>
+    {% endfor %}
+  </ul>
+    {% if current_user.is_authenticated and current_user.role in ["instructor","admin"] %}
+      <a class="btn" href="/events/create">Create course</a>
+    {% endif %}
+  </section>
+<section class="section-card  courses-card">
+  <h2><span data-en="Courses" data-es="Cursos"></span></h2>
+
+  <ul class="course-list">
+    {% for c in courses %}
+      <li class="course-item">
+        <a href="/courses/{{ c.id }}">
+          <strong>{{ c.name }}</strong>
+        </a>
+        <div class="course-meta">
+          <span><b>Date:</b> {{ c.date.strftime('%B %d, %Y %I:%M %p') }}</span><br>
+          <span><b>Presenter:</b> {{ c.presenter }}</span>
+        </div>
+      </li>
+    {% else %}
+      <li>No courses yet.</li>
+    {% endfor %}
+  </ul>
+
+  {% if current_user.is_authenticated and current_user.role in ["instructor","admin"] %}
+    <a class="btn" href="/courses/create">Create course</a>
+  {% endif %}
+</section>
+
+<!-- 
+  <section class="section-card  community-card">
+    <h2><span data-en="Community" data-es="Comunidad"></span></h2>
+    <ul>
+      {% for t in threads %}
+        <li><a href="/forum/{{t.id}}">{{ t.title }}</a></li>
+      {% else %}
+        <li>No threads yet.</li>
+      {% endfor %}
+    </ul>
+    {% if current_user.is_authenticated %}
+      <a class="btn" href="/forum/create">New thread</a>
+    {% endif %}
+  </section>
+
+  <section class="section-card  share-card">
+    <h2><span data-en="Share" data-es="Comparta"></span></h2>
+    <p><span data-en="Help spread the word." data-es="Ayude a pasar la palbra"></span></p>
+   <button class="btn" onclick="sharePage()"
+        data-en="Share this page"
+        data-es="Compartir esta página">
+   </button>
+  </section>
+</div>
+-->
+{% endblock %}

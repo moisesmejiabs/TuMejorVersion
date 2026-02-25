@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="nav-gold"><span data-en="Delete Event" data-es="Borrar Evento"></span>/h1>
+
+<p class="muted">Admin only. Deletion is permanent.</p>
+
+<ul class="list">
+  {% for e in events %}
+    <li class="list-item">
+      <div>
+        <b>{{ e.name }}</b>
+        <div class="muted">
+          <span><b>ID:</b> {{ e.id }}</span><br>
+          <span><b>Date:</b> {{ e.date.strftime('%B %d, %Y %I:%M %p') }}</span><br>
+          <span><b>Presenter:</b> {{ e.presenter }}</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <a class="btn" href="/events/{{ e.id }}">View</a>
+
+        <form method="post" action="/events/{{ e.id }}/delete" style="display:inline;">
+          <button class="btn" type="submit"
+                  onclick="return confirm('Delete event {{ e.id }}: {{ e.name }} ?');">
+            Delete
+          </button>
+        </form>
+      </div>
+    </li>
+  {% else %}
+    <li class="list-item"><b>No events found.</b></li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

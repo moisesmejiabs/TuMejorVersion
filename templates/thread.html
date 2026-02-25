@@ -1,0 +1,23 @@
+ii{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold">{{ thread.title }}</h1>
+
+<div class="card">
+  {% for p in posts %}
+    <div class="post">
+      <div class="muted">{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+      <div>{{ p.body }}</div>
+    </div>
+    <hr>
+  {% endfor %}
+</div>
+
+{% if current_user.is_authenticated %}
+  <form method="post" action="/forum/{{thread.id}}/reply" class="form">
+    <label>Reply <textarea name="body" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Reply</button>
+  </form>
+{% else %}
+  <a class="btn" href="/login">Login to reply</a>
+{% endif %}
+{% endblock %}

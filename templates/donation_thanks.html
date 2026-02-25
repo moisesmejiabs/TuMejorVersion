@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold"><span data-en="Thank You" data-es="Gracias"></span></h1>
+<p>Donation recorded: <b>{{ donation.amount_cents/100 }}</b> {{ donation.currency }}</p>
+
+{% if receipt %}
+  <p>Receipt: <b>{{ receipt.receipt_number }}</b></p>
+  {% if current_user.is_authenticated %}
+    <a class="btn" href="/receipts/{{receipt.receipt_number}}.pdf">Download receipt PDF</a>
+  {% else %}
+    <p class="muted">Login to access your receipt downloads.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

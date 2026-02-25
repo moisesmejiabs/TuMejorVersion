@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold"><span data-en="Login" data-es="Ingresar"></span></h1>
+<form method="post" action="/login" class="form">
+  <label>Email <input name="email" type="email" required></label>
+  <label>Password <input name="password" type="password" required></label>
+  <button class="btn" type="submit">Login</button>
+</form>
+{% endblock %}

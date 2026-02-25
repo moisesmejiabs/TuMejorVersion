@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="nav-gold">{{ course.name }}</h1>
+<p><b>Date:</b> {{ course.date.strftime('%Y-%m-%d %H:%M') }}</p>
+<p><b>Presenter:</b> {{ course.presenter }}</p>
+<p><b>Location:</b> {{ course.location }}</p>
+<p>{{ course.about }}</p>
+
+{% if course.requirements %}
+  <p><b>Requirements:</b> {{ course.requirements }}</p>
+{% endif %}
+
+<div class="card">
+  <div><b>Enrolled:</b> {{ enrolled_count }} {% if course.capacity %}/ {{ course.capacity }}{% endif %}</div>
+
+  {% if current_user.is_authenticated %}
+    {% if enrolled %}
+      <form method="post" action="/courses/{{course.id}}/cancel">
+        <button class="btn" type="submit">Cancel registration</button>
+      </form>
+    {% else %}
+      <form method="post" action="/courses/{{course.id}}/enroll">
+        <button class="btn" type="submit">Register</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <a class="btn" href="/login">
+      <span data-en="Login to Register"
+            data-es="Iniciar sesión para registrarse">
+      </span>
+    </a>
+  {% endif %}
+</div>
+
+{% if current_user.is_authenticated and current_user.role == "admin" %}
+  <div class="card" style="margin-top:20px;">
+    <h3>Registered Users</h3>
+
+    {% if registered_users %}
+      <ul class="list">
+        {% for u in registered_users %}
+          <li class="list-item">
+            <b>{{ u.name }}</b><br>
+            <span class="muted">{{ u.email }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No users registered.</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% endblock %}

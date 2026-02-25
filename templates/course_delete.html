@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="nav-gold"><span data-en="Delete Course" data-es="Borrar Curso"></span></h1>
+
+<p class="muted">Admin only. Deletion is permanent.</p>
+
+<ul class="list">
+  {% for c in courses %}
+    <li class="list-item">
+      <div>
+        <b>{{ c.name }}</b>
+        <div class="muted">
+          <span><b>ID:</b> {{ c.id }}</span><br>
+          <span><b>Date:</b> {{ c.date.strftime('%B %d, %Y %I:%M %p') }}</span><br>
+          <span><b>Presenter:</b> {{ c.presenter }}</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <a class="btn" href="/courses/{{ c.id }}">View</a>
+
+        <form method="post" action="/courses/{{ c.id }}/delete" style="display:inline;">
+          <button class="btn" type="submit"
+                  onclick="return confirm('Delete course {{ c.id }}: {{ c.name }} ?');">
+            Delete
+          </button>
+        </form>
+      </div>
+    </li>
+  {% else %}
+    <li class="list-item"><b>No courses found.</b></li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

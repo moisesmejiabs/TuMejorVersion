@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="nav-gold"><span data-en="Create Event" data-es="Crear Evento></span></h1>
+
+<form method="post" action="/events/create" class="form">
+
+  <label>Event Name
+    <input name="name" value="{{ event.name }}" required>
+  </label>
+
+  <label>Date & Time
+    <input type="datetime-local" name="date"
+           value="{{ event.date.strftime('%Y-%m-%dT%H:%M') }}" required>
+  </label>
+
+  <label>Presenter
+    <input name="presenter" value="{{ event.presenter }}" required>
+  </label>
+
+  <label>Location
+    <input name="location" value="{{ event.location }}" required>
+  </label>
+
+  <label>Capacity (0 = unlimited)
+    <input type="number" name="capacity" min="0" value="{{ event.capacity }}">
+  </label>
+
+  <label>About
+    <textarea name="about" rows="6" required>{{ event.about }}</textarea>
+  </label>
+
+  <label>Requirements (optional)
+    <textarea name="requirements" rows="4">{{ event.requirements }}</textarea>
+  </label>
+
+  <button class="btn" type="submit">Publish Course</button>
+</form>
+
+{% endblock %}

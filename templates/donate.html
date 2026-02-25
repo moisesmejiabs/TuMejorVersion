@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="nav-gold"><span data-en="Donate" data-es="Donar"></span></h1>
+<form method="post" action="/donate" class="form">
+  <label>Name <input name="donor_name" required></label>
+  <label>Email <input name="donor_email" type="email" required></label>
+  <label>Amount (USD) <input name="amount" placeholder="25.00" required></label>
+  <label>Campaign (optional) <input name="campaign"></label>
+  <label><input type="checkbox" name="restricted"> Restricted donation</label>
+  <button class="btn" type="submit">Donate</button>
+</form>
+
+<p class="muted">
+  MVP note: this records a donation as “manual”. Replace with Stripe Checkout + webhook when ready.
+</p>
+{% endblock %}
